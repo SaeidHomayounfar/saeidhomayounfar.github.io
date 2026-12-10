@@ -41,7 +41,7 @@
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
-  html, body { height: 100%; }
+  html { height: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--text);
     font-family: var(--font-body); font-weight: 300; font-size: 16px; line-height: 1.7;
@@ -295,6 +295,37 @@
   .site-footer .icon-btn { width: 48px; height: 48px; }
   .site-footer .detail { margin: 0; }
   .site-footer .copy { color: var(--muted); font-size: 0.85rem; margin: 0; }
+  .item li > ul { margin-top: 6px; }
+  .linkbtn { background: none; border: 0; padding: 6px 0 0; font: inherit; font-weight: 500; font-size: 0.94rem; color: var(--accent); cursor: pointer; text-align: start; }
+  .linkbtn:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .res-hint { color: var(--muted); margin: -4px 0 16px; font-size: 0.95rem; }
+  .results { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 16px; }
+  .result { font: inherit; text-align: start; cursor: pointer; padding: 10px; border-radius: 14px; color: var(--text);
+    background: var(--glass); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); display: flex; flex-direction: column; gap: 8px;
+    transition: background 0.2s, transform 0.2s; }
+  .result:hover { background: var(--glass-hover); transform: translateY(-3px); }
+  .result .thumb { display: block; background: #ffffff; border-radius: 8px; aspect-ratio: 16 / 9; overflow: hidden; }
+  .result .thumb img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .result .rl { color: var(--accent); font-weight: 600; font-size: 0.9rem; }
+  .result .rt { font-size: 0.86rem; line-height: 1.4; font-weight: 400; }
+  dialog#res-dialog { width: min(960px, 94vw); max-height: 92vh; overflow-y: auto; padding: 22px 26px 24px; border-radius: 16px;
+    background: var(--surface); color: var(--text); border: 1px solid var(--glass-border); box-shadow: 0 20px 60px rgba(0,0,0,0.55); }
+  dialog#res-dialog::backdrop { background: rgba(5, 10, 16, 0.72); }
+  .res-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+  .res-kicker { color: var(--accent); font-size: 0.82rem; letter-spacing: 0.04em; }
+  .res-kicker b { font-weight: 700; margin-inline-end: 6px; }
+  .res-kicker span { color: var(--muted); }
+  .res-close { font: inherit; font-size: 1.6rem; line-height: 1; width: 40px; height: 40px; border-radius: 50%; cursor: pointer; color: var(--text); background: transparent; border: 1px solid var(--glass-border); }
+  .res-close:hover { background: var(--accent-soft); }
+  #res-title { font-family: var(--font-display); font-size: 1.45rem; margin: 6px 0 14px; color: var(--accent); }
+  .res-chart { background: #ffffff; border-radius: 10px; padding: 8px; }
+  .res-chart img { width: 100%; height: auto; display: block; }
+  #res-text { margin: 18px 0 8px; font-size: 1rem; line-height: 1.7; text-align: justify; text-justify: inter-word; }
+  .res-note { color: var(--muted); font-size: 0.82rem; margin: 0 0 14px; }
+  .res-nav { display: flex; justify-content: space-between; gap: 12px; }
+  .res-nav button { font: inherit; font-size: 0.9rem; font-weight: 500; cursor: pointer; padding: 8px 18px; border-radius: 999px; color: var(--accent); background: transparent; border: 1.5px solid var(--accent); }
+  .res-nav button:hover { background: var(--accent-soft); }
 </style>
 </head>
 <body>
@@ -399,6 +430,7 @@
           <h3>Data Analysis of User Retention Drivers</h3>
           <div class="stat"><b data-i18n="r1_stat">1.6M</b><span data-i18n="r1_statlabel">user interaction records</span></div>
           <p data-i18n="r1_text">Analyzed about 1.6 million user interaction records of QDAcity to identify what drives users to activate, stay, or leave, including team collaboration, device type, and demo use. Users who worked together in teams behaved very differently from those who worked alone.</p>
+          <button type="button" class="link linkbtn" id="to-results" data-i18n="res_link">See the key results ↓</button>
         </article>
         <article class="card">
           <div class="kicker" data-i18n="r2_kick">Bachelor's thesis · Physical prototyping</div>
@@ -417,6 +449,51 @@
           <h3 data-i18n="r4_title">User-Centered Dental and Medical Devices</h3>
           <p data-i18n="r4_text">Worked with international manufacturers on new dental and medical devices, collected feedback from dentists on usability and handling, prepared business plans and market research for new products, and presented devices at exhibitions and trade fairs.</p>
         </article>
+      </div>
+
+      <h3 class="sub" id="thesis-results" data-i18n="res_h">Key results from my master's thesis</h3>
+      <p class="res-hint" data-i18n="res_hint">Click a result to see the full chart and a summary of the finding.</p>
+      <div class="results">
+        <button type="button" class="result" data-r="1">
+          <span class="thumb"><img src="results/result1.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r1_t">Effect of the interactive demo on retention</span>
+        </button>
+        <button type="button" class="result" data-r="2">
+          <span class="thumb"><img src="results/result2.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r2_t">Retention by device type</span>
+        </button>
+        <button type="button" class="result" data-r="3">
+          <span class="thumb"><img src="results/result3.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r3_t">Retention by number of projects created</span>
+        </button>
+        <button type="button" class="result" data-r="4">
+          <span class="thumb"><img src="results/result4.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r4_t">Retention by number of projects accessed</span>
+        </button>
+        <button type="button" class="result" data-r="5">
+          <span class="thumb"><img src="results/result5.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r5_t">Visits referred by AI chatbots</span>
+        </button>
+        <button type="button" class="result" data-r="6">
+          <span class="thumb"><img src="results/result6.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r6_t">Collaboration and retention (organic users)</span>
+        </button>
+        <button type="button" class="result" data-r="7">
+          <span class="thumb"><img src="results/result7.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r7_t">Collaboration and retention (with university courses)</span>
+        </button>
+        <button type="button" class="result" data-r="8">
+          <span class="thumb"><img src="results/result8.webp" alt="" loading="lazy"></span>
+          <span class="rl"></span>
+          <span class="rt" data-i18n="r8_t">Paid keywords: cost and retention</span>
+        </button>
       </div>
     </div>
   </div>
@@ -538,7 +615,14 @@
             <div class="where" data-i18n="ed3_where">Amirkabir University of Technology (Tehran Polytechnic), Iran</div>
             <ul>
               <li data-i18n="ed3_b1">Bachelor's thesis: Design and Manufacturing of a Light-Curing Device Using Arduino</li>
-              <li data-i18n="ed3_b2">Selected courses: Econometrics, Microeconomics, Macroeconomics, Game Theory</li>
+              <li><span data-i18n="ed3_b2">Economics and management electives (grades out of 20)</span>
+                <ul>
+                  <li data-i18n="ed3_e1">Econometrics: 19</li>
+                  <li data-i18n="ed3_e2">Microeconomics: 18</li>
+                  <li data-i18n="ed3_e3">Macroeconomics: 16.5</li>
+                  <li data-i18n="ed3_e4">Game Theory: 19.5</li>
+                </ul>
+              </li>
             </ul>
           </div>
         </div>
@@ -702,6 +786,21 @@
 </footer>
 </main>
 
+<dialog id="res-dialog" aria-labelledby="res-title">
+  <div class="res-head">
+    <span class="res-kicker"><b id="res-label"></b> <span id="res-fig"></span></span>
+    <button type="button" class="res-close" id="res-close" aria-label="Close">&times;</button>
+  </div>
+  <h3 id="res-title"></h3>
+  <div class="res-chart"><img id="res-img" src="" alt=""></div>
+  <p id="res-text"></p>
+  <p class="res-note" id="res-note"></p>
+  <div class="res-nav">
+    <button type="button" id="res-prev"></button>
+    <button type="button" id="res-next"></button>
+  </div>
+</dialog>
+
 <script>
   (function () {
     /* ---------- Translations. English is read from the page itself; German and Persian are listed here. ---------- */
@@ -709,7 +808,7 @@
       first: "Saeid", last: "Homayounfar", photo_alt: "Porträt von Saeid Homayounfar",
       tagline: "Forscher und Ingenieur an der Schnittstelle von Nutzerforschung, Datenanalyse, Entrepreneurship und Innovation.",
       meta: "M.Sc. FAU Erlangen-Nürnberg  ·  Wohnhaft in Nürnberg, Deutschland",
-      nav_references: "Referenzen", rf1: "Dozent, Department Informatik, Friedrich-Alexander-Universität Erlangen-Nürnberg", rf2: "Associate Professor für Entrepreneurship, Whitman School of Management, Syracuse University", sk_h_prof: "Fachliche Kompetenzen", sk_h_tools: "Tools", sk_h_soft: "Übergreifende Kompetenzen", sk_h_lang: "Sprachen", ts1: "Zeitmanagement", ts2: "Führung", ts3: "Teamarbeit", ts4: "Selbstständiges Arbeiten", ts5: "Kommunikation und Präsentation", ts6: "Kritisches Denken", ts7: "Kreative Problemlösung", ts8: "Veranstaltungsorganisation", ts9: "Coaching und Mentoring", ts10: "Interkulturelle Zusammenarbeit", ps1: "Nutzerforschung", ps2: "Online-Umfragen", ps3: "Qualitative Analyse", ps4: "Quantitative Analyse", ps5: "Statistik", ps6: "Analyse von Nutzungsdaten", ps7: "Business Development", ps8: "Marktforschung", ps9: "Digitales Marketing", ps10: "Projektmanagement", ps11: "Physical Computing", ps12: "Elektronik", ps13: "Prototypenbau", ps14: "Medizin- und Dentalgeräte", l1: "Englisch (C1)", l2: "Deutsch (B1)", l3: "Kurdisch (Muttersprache)", l4: "Persisch (Muttersprache)", nav_about: "Über mich", nav_research: "Forschung und Projekte", nav_experience: "Berufserfahrung", nav_teaching: "Lehre",
+      nav_references: "Referenzen", rf1: "Dozent, Department Informatik, Friedrich-Alexander-Universität Erlangen-Nürnberg", rf2: "Associate Professor für Entrepreneurship, Whitman School of Management, Syracuse University", sk_h_prof: "Fachliche Kompetenzen", sk_h_tools: "Tools", sk_h_soft: "Übergreifende Kompetenzen", sk_h_lang: "Sprachen", ts1: "Zeitmanagement", ts2: "Führung", ts3: "Teamarbeit", ts4: "Selbstständiges Arbeiten", ts5: "Kommunikation und Präsentation", ts6: "Kritisches Denken", ts7: "Kreative Problemlösung", ts8: "Veranstaltungsorganisation", ts9: "Coaching und Mentoring", ts10: "Interkulturelle Zusammenarbeit", ps1: "Nutzerforschung", ps2: "Online-Umfragen", ps3: "Qualitative Analyse", ps4: "Quantitative Analyse", ps5: "Statistik", ps6: "Analyse von Nutzungsdaten", ps7: "Business Development", ps8: "Marktforschung", ps9: "Digitales Marketing", ps10: "Projektmanagement", ps11: "Physical Computing", ps12: "Elektronik", ps13: "Prototypenbau", ps14: "Medizin- und Dentalgeräte", l1: "Englisch (C1)", l2: "Deutsch (B1)", l3: "Kurdisch (Muttersprache)", l4: "Persisch (Muttersprache)", r1_t: "Effekt der interaktiven Demo auf die Nutzerbindung", r1_s: "Nutzer, die vor der Registrierung die interaktive Demo ausprobiert haben, blieben zu jedem Zeitpunkt länger aktiv als direkt registrierte Nutzer: 26,6 % gegenüber 18,8 % nach 7 Tagen und 10,9 % gegenüber 4,1 % nach 3 Monaten. Direkt Registrierte fielen zwischen Monat 1 und Monat 2 stark ab (24,8 % auf 7,9 %), die Demo-Gruppe ging nur allmählich zurück. Empfehlung: die Demo sichtbarer machen und Tutorials in einem vorgefüllten Beispielprojekt starten.", r2_t: "Nutzerbindung nach Gerätetyp", r2_s: "Desktop-Nutzer (81,6 % der Nutzerbasis) und Tablet-Nutzer (15,6 %) sind nach einem Monat wieder aktiver (Desktop 28,5 % auf 33,9 %, Tablet 19,1 % auf 23,3 %). Das passt zu den Phasen der Datenerhebung und Transkription vor dem Kodieren. Mobile Nutzer (2,8 %) zeigen zu jedem Zeitpunkt 0 % Bindung, ihre Besuche sind also kurze Erkundungen. Empfehlung: Erinnerungs-E-Mails um die dritte Woche planen und die mobile Ansicht zur Gewinnung von Interessenten nutzen.", r3_t: "Nutzerbindung nach Zahl der erstellten Projekte", r3_s: "Nutzer ohne eigenes Projekt blieben besser aktiv als Nutzer mit genau einem Projekt (20,6 % gegenüber 17,4 % nach 1 Monat), was zunächst überraschend wirkte. Wahrscheinlich sind es eingeladene Mitarbeitende, die bestehenden Projekten beitreten, während Nutzer mit einem Projekt das Tool oft nur testen. Mit mehr Projekten steigt die Bindung deutlich und erreicht bei sechs oder mehr Projekten 80 % nach 1 Monat.", r4_t: "Nutzerbindung nach Zahl der aufgerufenen Projekte", r4_s: "Zählt man die Projekte, auf die Nutzer zugreifen (nicht nur die selbst erstellten), verschwindet die Auffälligkeit: Wer in keinem Projekt arbeitet, bleibt fast nie aktiv (4,1 % nach 1 Monat, 0,4 % nach 3 Monaten). Ein Projekt erhöht die Bindung nach 1 Monat auf 23,2 %, zwei Projekte auf 52,9 % und sechs oder mehr auf 86,8 %. Empfehlung: neue Nutzer schnell mit einem funktionierenden Projekt verbinden, etwa über ein Demo-Projekt, Einladungen und Erinnerungs-E-Mails.", r5_t: "Besuche über KI-Chatbots", r5_s: "Über KI-Chatbots vermittelte Besuche landen meist auf Informations- und Methodenseiten statt auf der Startseite: ChatGPT liefert mit rund 6.300 Aufrufen die meisten (86 % auf Informationsseiten), Perplexity rund 2.900 (99,8 %), Gemini rund 530 und Claude rund 160. Diese Besucher suchen Definitionen und Methoden, keine Software. Empfehlung: eine Schaltfläche „Diesen Eintrag zitieren“, strukturierte Daten für die KI-Suche und dezente Produkthinweise auf Methodenseiten.", r6_t: "Zusammenarbeit und Nutzerbindung (ohne Kursteilnehmer)", r6_s: "Ohne Studierende aus Lehrveranstaltungen haben Einzelnutzer (63 % der Nutzer) die geringste Bindung (18,8 % nach 1 Monat, 1,5 % nach 3 Monaten). Einladende, die Kolleginnen und Kollegen in ein Projekt holen, sind am treuesten (57,5 %, 22,3 % und 15,5 % nach 1, 2 und 3 Monaten), Eingeladene liegen dazwischen (34,8 % nach 1 Monat, 5,7 % nach 3 Monaten).", r7_t: "Zusammenarbeit und Nutzerbindung (mit Lehrveranstaltungen)", r7_s: "Mit Studierenden, die das Tool in einer Lehrveranstaltung nutzen, zeigen Kursteilnehmende und Eingeladene (rund 33 % der Nutzer) zwei Monate lang sehr hohe Bindung (rund 70 % nach 1 Monat, rund 57 % nach 2 Monaten) und fallen nach drei Monaten auf rund 12 % ab, passend zum Ende eines Semesters. Einladende bleiben mit etwa 20 % nach 3 Monaten stabil. Empfehlung: Kursvorlagen, Massen-Einladungen und ein akademisches Portfolio, damit Studierende nach dem Semester bleiben.", r8_t: "Bezahlte Keywords: Kosten und Nutzerbindung", r8_s: "Der Vergleich von Kosten pro Conversion und Nutzerbindung für anonymisierte Google-Ads-Keywords zeigt: Die teuersten Keywords (etwa 15 bis 18 Euro) brachten Nutzer mit 0 % Bindung, während Keyword 15 (exakt, rund 2,7 Euro) über 30 % der Nutzer bis Monat 3 hielt. Einige Keywords zogen Nutzer mit einmaligen Aufgaben an (100 % nach 1 Monat, 0 % nach 2). Empfehlung: Budget auf effiziente Exact-Match-Keywords mit hoher Kaufabsicht verlagern.", res_h: "Zentrale Ergebnisse meiner Masterarbeit", res_hint: "Auf ein Ergebnis klicken, um das vollständige Diagramm und eine Zusammenfassung zu sehen.", res_label: "Ergebnis", res_link: "Zentrale Ergebnisse ansehen ↓", res_close: "Schließen", res_prev: "Zurück", res_next: "Weiter", res_fig: "Masterarbeit, Abbildung", res_note: "Die Beschriftungen im Diagramm sind auf Englisch.", nav_about: "Über mich", nav_research: "Forschung und Projekte", nav_experience: "Berufserfahrung", nav_teaching: "Lehre",
       nav_education: "Ausbildung", nav_skills: "Kenntnisse", nav_courses: "Kurse", nav_awards: "Auszeichnungen", nav_contact: "Kontakt",
       back: "← Alle Bereiche", more: "Weitere Bereiche", home: "Startseite", lbl_lang: "Sprache",
       a1: "Ich habe in der Medizintechnik angefangen. Während meines Bachelorstudiums in Biomedizinischer Technik an der Amirkabir University of Technology habe ich neben den Ingenieurfächern ein Wahlmodul in Management und Wirtschaft belegt, darunter Ökonometrie, Mikroökonomie, Makroökonomie und Spieltheorie. In meiner Bachelorarbeit habe ich ein Lichthärtegerät für den zahnmedizinischen Einsatz mit Arduino entwickelt und gebaut.",
@@ -752,7 +851,7 @@
       ed2_title: "Summer School in International Business, Management und Entrepreneurship", ed2_where: "Sungkyunkwan University · Seoul, Südkorea",
       ed2_b1: "International Business and Management bei Prof. Inhyeock (Ian) Lee, Loyola University Chicago, dessen Forschung sich damit befasst, wo multinationale und gründende Unternehmen ihre Standorte wählen und wie daraus Unternehmenscluster entstehen", ed2_b2: "Foundations of Entrepreneurship bei Prof. David Park, Syracuse University (Whitman School of Management), dessen Forschung untersucht, wie Unternehmen, gemeinnützige Organisationen und Sozialunternehmen Ressourcen beschaffen und einsetzen, um zu starten, zu wachsen und zu bestehen", ed3_title: "B.Sc. in Biomedizinischer Technik", ed3_where: "Amirkabir University of Technology (Tehran Polytechnic), Iran",
       ed3_b1: "Bachelorarbeit: Entwurf und Fertigung eines Lichthärtegeräts mit Arduino",
-      ed3_b2: "Ausgewählte Kurse: Ökonometrie, Mikroökonomie, Makroökonomie, Spieltheorie",
+      ed3_b2: "Wahlmodule in Wirtschaft und Management (Noten von 20)", ed3_e1: "Ökonometrie: 19", ed3_e2: "Mikroökonomie: 18", ed3_e3: "Makroökonomie: 16,5", ed3_e4: "Spieltheorie: 19,5",
       sk1_h: "Forschung", sk1: "Nutzerforschung, Online-Umfragen, qualitative und quantitative Analyse, Statistik, Analyse von Nutzungsdaten",
       sk2_h: "Daten und Tools",
       sk3_h: "Technik und Prototypenbau", sk3: "Arduino, Physical Computing, Elektronik, LTspice, MATLAB, Simulink, medizinische und zahnmedizinische Geräte",
@@ -773,7 +872,7 @@
       first: "سعید", last: "همایون‌فر", photo_alt: "پرتره سعید همایون‌فر",
       tagline: "پژوهشگر و مهندس در حوزه تلاقی پژوهش کاربر، تحلیل داده، کارآفرینی و نوآوری.",
       meta: "کارشناسی ارشد FAU اِرلانگن-نورنبرگ  ·  ساکن نورنبرگ، آلمان",
-      nav_references: "معرف‌ها", rf1: "مدرس، گروه علوم کامپیوتر، دانشگاه Friedrich-Alexander-Universität Erlangen-Nürnberg", rf2: "دانشیار کارآفرینی، دانشکده مدیریت Whitman، دانشگاه Syracuse", sk_h_prof: "مهارت‌های تخصصی", sk_h_tools: "ابزارها", sk_h_soft: "مهارت‌های انتقال‌پذیر", sk_h_lang: "زبان‌ها", ts1: "مدیریت زمان", ts2: "رهبری", ts3: "کار تیمی", ts4: "کار مستقل", ts5: "ارتباط و ارائه", ts6: "تفکر انتقادی", ts7: "حل خلاقانه مسئله", ts8: "سازماندهی رویداد", ts9: "مربیگری و منتورینگ", ts10: "همکاری میان‌فرهنگی", ps1: "پژوهش کاربر", ps2: "نظرسنجی آنلاین", ps3: "تحلیل کیفی", ps4: "تحلیل کمّی", ps5: "آمار", ps6: "تحلیل داده‌های استفاده", ps7: "توسعه کسب‌وکار", ps8: "تحقیقات بازار", ps9: "بازاریابی دیجیتال", ps10: "مدیریت پروژه", ps11: "محاسبات فیزیکی", ps12: "الکترونیک", ps13: "ساخت نمونه اولیه", ps14: "تجهیزات پزشکی و دندانپزشکی", l1: "انگلیسی (C1)", l2: "آلمانی (B1)", l3: "کردی (زبان مادری)", l4: "فارسی (زبان مادری)", nav_about: "درباره من", nav_research: "پژوهش و پروژه‌ها", nav_experience: "سوابق کاری", nav_teaching: "تدریس",
+      nav_references: "معرف‌ها", rf1: "مدرس، گروه علوم کامپیوتر، دانشگاه Friedrich-Alexander-Universität Erlangen-Nürnberg", rf2: "دانشیار کارآفرینی، دانشکده مدیریت Whitman، دانشگاه Syracuse", sk_h_prof: "مهارت‌های تخصصی", sk_h_tools: "ابزارها", sk_h_soft: "مهارت‌های انتقال‌پذیر", sk_h_lang: "زبان‌ها", ts1: "مدیریت زمان", ts2: "رهبری", ts3: "کار تیمی", ts4: "کار مستقل", ts5: "ارتباط و ارائه", ts6: "تفکر انتقادی", ts7: "حل خلاقانه مسئله", ts8: "سازماندهی رویداد", ts9: "مربیگری و منتورینگ", ts10: "همکاری میان‌فرهنگی", ps1: "پژوهش کاربر", ps2: "نظرسنجی آنلاین", ps3: "تحلیل کیفی", ps4: "تحلیل کمّی", ps5: "آمار", ps6: "تحلیل داده‌های استفاده", ps7: "توسعه کسب‌وکار", ps8: "تحقیقات بازار", ps9: "بازاریابی دیجیتال", ps10: "مدیریت پروژه", ps11: "محاسبات فیزیکی", ps12: "الکترونیک", ps13: "ساخت نمونه اولیه", ps14: "تجهیزات پزشکی و دندانپزشکی", l1: "انگلیسی (C1)", l2: "آلمانی (B1)", l3: "کردی (زبان مادری)", l4: "فارسی (زبان مادری)", r1_t: "اثر دموی تعاملی بر ماندگاری کاربران", r1_s: "کاربرانی که پیش از ثبت‌نام دموی تعاملی را امتحان کردند، در همه بازه‌ها ماندگاری بیشتری از کاربرانی داشتند که مستقیم ثبت‌نام کردند: ۲۶٫۶٪ در برابر ۱۸٫۸٪ پس از ۷ روز و ۱۰٫۹٪ در برابر ۴٫۱٪ پس از ۳ ماه. ثبت‌نام‌کنندگان مستقیم بین ماه اول و دوم افت شدیدی داشتند (از ۲۴٫۸٪ به ۷٫۹٪) ولی گروه دمو به‌تدریج کاهش یافت. پیشنهاد: دمو را برجسته‌تر کنید و آموزش‌ها را در یک پروژه نمونه از پیش پرشده شروع کنید.", r2_t: "ماندگاری کاربران بر اساس نوع دستگاه", r2_s: "کاربران دسکتاپ (۸۱٫۶٪ کاربران) و تبلت (۱۵٫۶٪) پس از یک ماه دوباره فعال‌تر می‌شوند (دسکتاپ از ۲۸٫۵٪ به ۳۳٫۹٪، تبلت از ۱۹٫۱٪ به ۲۳٫۳٪)؛ این با دوره جمع‌آوری داده و رونویسی پیش از شروع کدگذاری هم‌خوان است. کاربران موبایل (۲٫۸٪) در همه بازه‌ها ماندگاری ۰٪ دارند، پس بازدیدهای موبایلی فقط کاوش کوتاه‌اند. پیشنهاد: ایمیل‌های یادآوری را حدود هفته سوم زمان‌بندی کنید و از نمای موبایل برای جذب مخاطب استفاده کنید.", r3_t: "ماندگاری بر اساس تعداد پروژه‌های ساخته‌شده", r3_s: "کاربرانی که هیچ پروژه‌ای نساخته بودند ماندگاری بهتری از کاربران دارای دقیقاً یک پروژه داشتند (۲۰٫۶٪ در برابر ۱۷٫۴٪ پس از ۱ ماه) که در نگاه اول عجیب بود. توضیح محتمل این است که آن‌ها همکاران دعوت‌شده به پروژه‌های موجودند، در حالی که کاربران تک‌پروژه‌ای اغلب فقط ابزار را آزمایش می‌کنند. با افزایش تعداد پروژه‌ها ماندگاری به‌وضوح بالا می‌رود و برای شش پروژه یا بیشتر به ۸۰٪ پس از ۱ ماه می‌رسد.", r4_t: "ماندگاری بر اساس تعداد پروژه‌های مورداستفاده", r4_s: "وقتی پروژه‌هایی را که کاربر به آن‌ها دسترسی داشته (نه فقط ساخته) بشماریم، این ناهمخوانی از بین می‌رود: کاربران بدون هیچ پروژه‌ای تقریباً نمی‌مانند (۴٫۱٪ پس از ۱ ماه و ۰٫۴٪ پس از ۳ ماه). یک پروژه ماندگاری ماه اول را به ۲۳٫۲٪ می‌رساند، دو پروژه به ۵۲٫۹٪ و شش پروژه یا بیشتر به ۸۶٫۸٪. پیشنهاد: کاربران جدید را سریع به یک پروژه فعال وصل کنید، مثلاً با پروژه دمو، دعوت‌نامه و ایمیل‌های یادآوری.", r5_t: "بازدیدهای ارجاع‌شده از چت‌بات‌های هوش مصنوعی", r5_s: "بازدیدهای ارجاع‌شده از چت‌بات‌های هوش مصنوعی بیشتر به صفحات اطلاعاتی و روش‌شناسی می‌رسند، نه صفحه فرود: ChatGPT بیشترین بازدید را می‌فرستد (حدود ۶٬۳۰۰ بازدید، ۸۶٪ به صفحات اطلاعاتی)، Perplexity حدود ۲٬۹۰۰ (۹۹٫۸٪)، Gemini حدود ۵۳۰ و Claude حدود ۱۶۰. این بازدیدکنندگان دنبال تعریف و روش هستند، نه نرم‌افزار. پیشنهاد: دکمه «ارجاع‌دهی به این مدخل»، داده ساختاریافته برای جست‌وجوی هوش مصنوعی و پیوندهای ملایم محصول در صفحات روش‌شناسی.", r6_t: "همکاری و ماندگاری (کاربران ارگانیک)", r6_s: "بدون دانشجویان دوره‌های دانشگاهی، کاربران انفرادی (۶۳٪ کاربران) کمترین ماندگاری را دارند (۱۸٫۸٪ پس از ۱ ماه و ۱٫۵٪ پس از ۳ ماه). دعوت‌کنندگانی که همکاران را به پروژه می‌آورند متعهدترین‌اند (۵۷٫۵٪ و ۲۲٫۳٪ و ۱۵٫۵٪ پس از ۱ و ۲ و ۳ ماه) و دعوت‌شدگان در میانه‌اند (۳۴٫۸٪ پس از ۱ ماه و ۵٫۷٪ پس از ۳ ماه).", r7_t: "همکاری و ماندگاری (با دوره‌های دانشگاهی)", r7_s: "با احتساب دانشجویانی که ابزار را در یک دوره دانشگاهی به کار می‌برند، شرکت‌کنندگان دوره و دعوت‌شدگان (حدود ۳۳٪ کاربران) دو ماه ماندگاری بسیار بالایی دارند (حدود ۷۰٪ پس از ۱ ماه و حدود ۵۷٪ پس از ۲ ماه) و پس از سه ماه به حدود ۱۲٪ می‌افتند که با پایان ترم هم‌خوان است. دعوت‌کنندگان با حدود ۲۰٪ پس از ۳ ماه پایدار می‌مانند. پیشنهاد: الگوهای درس، دعوت گروهی و قابلیت پورتفولیوی دانشگاهی تا دانشجویان بعد از ترم بمانند.", r8_t: "کلیدواژه‌های تبلیغاتی: هزینه و ماندگاری", r8_s: "مقایسه هزینه هر تبدیل و ماندگاری برای کلیدواژه‌های ناشناس‌شده Google Ads نشان می‌دهد گران‌ترین کلیدواژه‌ها (حدود ۱۵ تا ۱۸ یورو) کاربرانی با ماندگاری ۰٪ آوردند، در حالی که Keyword 15 (تطبیق دقیق، حدود ۲٫۷ یورو) بیش از ۳۰٪ کاربران را تا ماه سوم نگه داشت. برخی کلیدواژه‌ها کاربران کار یک‌باره جذب کردند (۱۰۰٪ پس از ۱ ماه و ۰٪ پس از ۲ ماه). پیشنهاد: بودجه را به کلیدواژه‌های دقیق و کارآمد با قصد بالا منتقل کنید.", res_h: "نتایج کلیدی پایان‌نامه کارشناسی ارشد", res_hint: "برای دیدن نمودار کامل و خلاصه یافته، روی یک نتیجه کلیک کنید.", res_label: "نتیجه", res_link: "مشاهده نتایج کلیدی ↓", res_close: "بستن", res_prev: "قبلی", res_next: "بعدی", res_fig: "پایان‌نامه، شکل", res_note: "برچسب‌های نمودار به انگلیسی است.", nav_about: "درباره من", nav_research: "پژوهش و پروژه‌ها", nav_experience: "سوابق کاری", nav_teaching: "تدریس",
       nav_education: "تحصیلات", nav_skills: "مهارت‌ها", nav_courses: "دوره‌ها", nav_awards: "افتخارات", nav_contact: "تماس",
       back: "→ همه بخش‌ها", more: "بخش‌های دیگر", home: "خانه", lbl_lang: "زبان",
       a1: "کار خود را در حوزه تجهیزات پزشکی آغاز کردم. در دوره کارشناسی مهندسی پزشکی (Biomedical Engineering) در دانشگاه صنعتی امیرکبیر، در کنار دروس مهندسی، یک ماژول انتخابی در مدیریت و اقتصاد گذراندم؛ از جمله اقتصادسنجی، اقتصاد خرد، اقتصاد کلان و نظریه بازی‌ها. در پایان‌نامه کارشناسی، یک دستگاه لایت‌کیور (پخت نوری) دندانپزشکی را با آردوینو طراحی و ساختم.",
@@ -816,7 +915,7 @@
       ed2_title: "مدرسه تابستانی کسب‌وکار بین‌المللی، مدیریت و کارآفرینی", ed2_where: "Sungkyunkwan University · سئول، کره جنوبی",
       ed2_b1: "International Business and Management با پروفسور Inhyeock (Ian) Lee از Loyola University Chicago، که پژوهش او به محل‌گزینی شرکت‌های چندملیتی و کارآفرین و شکل‌گیری خوشه‌های کسب‌وکار می‌پردازد", ed2_b2: "Foundations of Entrepreneurship با پروفسور David Park از Syracuse University (Whitman School of Management)، که پژوهش او بررسی می‌کند شرکت‌ها، سازمان‌های غیرانتفاعی و بنگاه‌های اجتماعی چگونه منابع را برای شروع، رشد و پایداری گرد می‌آورند و به کار می‌گیرند", ed3_title: "کارشناسی مهندسی پزشکی (Biomedical Engineering)", ed3_where: "دانشگاه صنعتی امیرکبیر (پلی‌تکنیک تهران)، ایران",
       ed3_b1: "پایان‌نامه کارشناسی: طراحی و ساخت دستگاه لایت‌کیور با آردوینو",
-      ed3_b2: "دروس منتخب: اقتصادسنجی، اقتصاد خرد، اقتصاد کلان، نظریه بازی‌ها",
+      ed3_b2: "دروس انتخابی اقتصاد و مدیریت (نمره از ۲۰)", ed3_e1: "اقتصادسنجی: ۱۹", ed3_e2: "اقتصاد خرد: ۱۸", ed3_e3: "اقتصاد کلان: ۱۶٫۵", ed3_e4: "نظریه بازی‌ها: ۱۹٫۵",
       sk1_h: "پژوهش", sk1: "پژوهش کاربر، نظرسنجی آنلاین، تحلیل کیفی و کمّی، آمار، تحلیل داده‌های استفاده",
       sk2_h: "داده و ابزارها",
       sk3_h: "مهندسی و ساخت نمونه اولیه", sk3: "آردوینو، محاسبات فیزیکی، الکترونیک، LTspice، MATLAB، Simulink، تجهیزات پزشکی و دندانپزشکی",
@@ -838,6 +937,7 @@
     var nodes = document.querySelectorAll("[data-i18n]");
     for (var n = 0; n < nodes.length; n++) { var k0 = nodes[n].getAttribute("data-i18n"); if (!(k0 in EN)) EN[k0] = nodes[n].textContent; }
     EN.photo_alt = "Portrait of Saeid Homayounfar";
+    var ENX = {"res_label": "Result", "r1_s": "Users who tried the interactive demo before registering stayed active longer at every checkpoint than users who registered directly: 26.6% vs 18.8% after 7 days and 10.9% vs 4.1% after 3 months. Direct registrants dropped sharply between month 1 and month 2 (24.8% to 7.9%), while the demo group declined gradually. Suggestion: make the demo more visible and start tutorials in a pre-filled example project.", "r2_s": "Desktop users (81.6% of the user base) and tablet users (15.6%) are both more active again after one month (desktop 28.5% to 33.9%, tablet 19.1% to 23.3%), which fits the pause for data collection and transcription before coding starts. Mobile users (2.8%) show 0% retention at every point, so mobile visits are brief explorations. Suggestion: time re-engagement emails around week three and use the mobile view to capture leads.", "r3_s": "Users who created no project were retained better than users who created exactly one (20.6% vs 17.4% after 1 month), which looked surprising. The likely explanation is invited collaborators who join existing projects, while single-project users often just test the tool. Retention rises clearly with more projects and reaches 80% after 1 month for users with six or more.", "r4_s": "Counting the projects users accessed, not only those they created, removes the oddity: users without any project almost never stay (4.1% after 1 month, 0.4% after 3 months). One project raises 1-month retention to 23.2%, two projects to 52.9%, and six or more to 86.8%. Suggestion: connect new users quickly to a working project, for example through a demo project, invitations and nudge emails.", "r5_s": "Visits referred by AI chatbots mostly land on informational and method pages, not on the landing page: ChatGPT sends the most (about 6,300 views, 86% to informational pages), Perplexity about 2,900 (99.8%), Gemini about 530 and Claude about 160. These visitors look for definitions and methods, not software. Suggestion: add a “Cite this entry” button, structured data for AI search, and gentle product links on method pages.", "r6_s": "Without students from university courses, solo users (63% of users) have the lowest retention (18.8% after 1 month, 1.5% after 3 months). Inviters who bring colleagues into a project are the most committed (57.5%, 22.3% and 15.5% after 1, 2 and 3 months), and invitees fall in between (34.8% after 1 month, 5.7% after 3 months).", "r7_s": "With students who use the tool in a university course, course participants and invitees (about 33% of users) show very high retention for two months (about 70% after 1 month, about 57% after 2 months), then drop to about 12% at three months, matching the end of a semester. Inviters stay steady at about 20% after 3 months. Suggestion: course templates, bulk invitations and an academic portfolio feature to keep students after the semester.", "r8_s": "Comparing cost per conversion with retention for anonymized Google Ads keywords shows that the most expensive keywords (about 15 to 18 euros) brought users with 0% retention, while Keyword 15 (exact match, about 2.7 euros) kept over 30% of users through month 3. Some keywords attracted users with one-off tasks (100% after 1 month, 0% after 2). Suggestion: shift budget to efficient, high-intent exact-match keywords.", "res_close": "Close", "res_prev": "Previous", "res_next": "Next", "res_fig": "Thesis, Figure", "res_note": "Chart labels are in English."}; for (var kx in ENX) EN[kx] = ENX[kx];
     EN.lbl_email = "Email"; EN.lbl_phone = "Phone"; EN.lbl_lang = "Language";
     EN.act_email = "Write email"; EN.act_linkedin = "Open profile"; EN.act_phone = "Call";
     EN.copy = "Copy"; EN.copied = "Copied"; EN.copyfail = "Select and copy";
@@ -913,6 +1013,51 @@
       } catch (e) { copyBtn.textContent = t("copyfail"); }
     });
 
+    /* ---------- Thesis results: chart viewer ---------- */
+    var resDlg = document.getElementById("res-dialog");
+    var curRes = 1;
+    function num(n) { return lang === "fa" ? String(n).replace(/\d/g, function (d) { return "\u06F0\u06F1\u06F2\u06F3\u06F4\u06F5\u06F6\u06F7\u06F8\u06F9".charAt(d); }) : String(n); }
+    function resLabels() {
+      var ls = document.querySelectorAll(".result");
+      for (var i = 0; i < ls.length; i++) {
+        var n = ls[i].getAttribute("data-r");
+        ls[i].querySelector(".rl").textContent = t("res_label") + " " + num(n);
+        ls[i].querySelector("img").setAttribute("alt", t("r" + n + "_t"));
+      }
+    }
+    function fillRes() {
+      var n = curRes;
+      document.getElementById("res-label").textContent = t("res_label") + " " + num(n);
+      document.getElementById("res-fig").textContent = t("res_fig") + " " + num("4." + n).replace(".", lang === "fa" ? "\u066B" : ".");
+      document.getElementById("res-title").textContent = t("r" + n + "_t");
+      var im = document.getElementById("res-img");
+      im.setAttribute("src", "results/result" + n + ".webp");
+      im.setAttribute("alt", t("r" + n + "_t"));
+      document.getElementById("res-text").textContent = t("r" + n + "_s");
+      document.getElementById("res-note").textContent = t("res_note");
+      document.getElementById("res-close").setAttribute("aria-label", t("res_close"));
+      var pv = document.getElementById("res-prev"), nx = document.getElementById("res-next");
+      var rtl = document.documentElement.getAttribute("dir") === "rtl";
+      pv.textContent = (rtl ? "\u2192 " : "\u2190 ") + t("res_prev");
+      nx.textContent = t("res_next") + (rtl ? " \u2190" : " \u2192");
+    }
+    function openRes(n) {
+      curRes = n; fillRes();
+      if (resDlg.showModal) { if (!resDlg.open) resDlg.showModal(); } else { resDlg.setAttribute("open", ""); }
+    }
+    var rb = document.querySelectorAll(".result");
+    for (var r0 = 0; r0 < rb.length; r0++) {
+      rb[r0].addEventListener("click", function () { openRes(parseInt(this.getAttribute("data-r"), 10)); });
+    }
+    document.getElementById("res-close").addEventListener("click", function () { resDlg.close(); });
+    document.getElementById("res-prev").addEventListener("click", function () { curRes = curRes === 1 ? 8 : curRes - 1; fillRes(); });
+    document.getElementById("res-next").addEventListener("click", function () { curRes = curRes === 8 ? 1 : curRes + 1; fillRes(); });
+    resDlg.addEventListener("click", function (e) { if (e.target === resDlg) resDlg.close(); });
+    document.getElementById("to-results").addEventListener("click", function () {
+      var el = document.getElementById("thesis-results");
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
     /* ---------- Language ---------- */
     function applyLang(l) {
       if (!DICT[l]) l = "en";
@@ -937,6 +1082,8 @@
       var lb = document.querySelectorAll(".lang button");
       for (var m = 0; m < lb.length; m++) lb[m].setAttribute("aria-pressed", lb[m].getAttribute("data-lang") === l ? "true" : "false");
       fillDetail();
+      resLabels();
+      if (resDlg.open) fillRes();
       var y = window.scrollY;
       render();
       window.scrollTo(0, y);
@@ -953,7 +1100,7 @@
     window.addEventListener("hashchange", render);
     var saved = null;
     try { saved = localStorage.getItem("site-lang"); } catch (e) {}
-    if (saved && saved !== "en" && DICT[saved]) applyLang(saved); else render();
+    if (saved && saved !== "en" && DICT[saved]) applyLang(saved); else { render(); resLabels(); }
   })();
 </script>
 </body>
