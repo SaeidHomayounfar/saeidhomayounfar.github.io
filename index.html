@@ -105,12 +105,13 @@
   .skills h3 { font-size: 1rem; margin: 0 0 6px; color: var(--accent); font-weight: 600; }
   .skills p { color: var(--muted); font-size: 0.93rem; margin: 0; line-height: 1.6; }
 
-  .contact-box { background: var(--accent); color: var(--on-accent); border-radius: 14px; padding: 36px 32px; }
+  .contact-box { background: none; color: var(--text); padding: 4px 0 0; }
   .contact-box p { margin: 0 0 22px; max-width: 640px; font-size: 1.08rem; font-weight: 400; line-height: 1.6; }
-  .contact-box dl { margin: 0; display: grid; grid-template-columns: 110px 1fr; gap: 10px 16px; }
-  .contact-box dt { font-weight: 600; opacity: 0.85; }
+  .contact-box dl { margin: 0; display: grid; grid-template-columns: max-content 1fr; gap: 10px 28px; }
+  .contact-box dt { font-weight: 600; color: var(--muted); }
   .contact-box dd { margin: 0; }
-  .contact-box a { color: var(--on-accent); text-decoration: underline; text-underline-offset: 3px; }
+  .contact-box a { color: var(--accent); text-decoration: none; }
+  .contact-box a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
   .icon-btn {
     width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
@@ -826,9 +827,9 @@
       <h2 data-i18n="nav_contact">Contact</h2>
       <hr class="rule">
       <div class="contact-box">
-        <p data-i18n="ct_text">I am open to PhD and research positions as well as roles in user research, product innovation, and business development in medical technology.</p>
         <dl>
-          <dt data-i18n="lbl_email">Email</dt><dd><a href="mailto:saeid.homayounfar@fau.de">saeid.homayounfar@fau.de</a></dd>
+          <dt data-i18n="lbl_email_acad">Email (academic)</dt><dd><a href="mailto:saeid.homayounfar@fau.de">saeid.homayounfar@fau.de</a></dd>
+          <dt data-i18n="lbl_email_pers">Email (personal)</dt><dd><a href="mailto:m.saeid.homayounfar@gmail.com">m.saeid.homayounfar@gmail.com</a></dd>
           <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/saeid-homayounfar/" target="_blank" rel="noopener">linkedin.com/in/saeid-homayounfar</a></dd>
           <dt data-i18n="lbl_phone">Phone</dt><dd><a href="tel:+4915736183600">+49 1573 6183600</a></dd>
         </dl>
@@ -936,8 +937,7 @@
       cs3: "Middle East Technical University, Türkei", cs4: "UN House, Belgien",
       aw1: "Top 2 % von 150.000 Teilnehmenden", aw1_sub: "Nationale Hochschulaufnahmeprüfung (Physik und Mathematik), Iran",
       aw2: "Goldmedaille, Deutsche Hochschulmeisterschaften im Tischtennis", aw2_sub: "für die FAU",
-      ct_text: "Ich bin offen für Promotions- und Forschungsstellen sowie für Aufgaben in Nutzerforschung, Produktinnovation und Business Development in der Medizintechnik.",
-      lbl_email: "E-Mail", lbl_phone: "Telefon", act_email: "E-Mail schreiben", act_linkedin: "Profil öffnen", act_phone: "Anrufen",
+      lbl_email_acad: "E-Mail (akademisch)", lbl_email_pers: "E-Mail (privat)", lbl_email: "E-Mail", lbl_phone: "Telefon", act_email: "E-Mail schreiben", act_linkedin: "Profil öffnen", act_phone: "Anrufen",
       copy: "Kopieren", copied: "Kopiert", copyfail: "Markieren und kopieren",
       copy_line: "© 2026 Saeid Homayounfar · Nürnberg, Deutschland",
       meta_desc: "Saeid Homayounfar – Forscher und Ingenieur an der Schnittstelle von Nutzerforschung, Datenanalyse, Entrepreneurship und Innovation."
@@ -1000,8 +1000,7 @@
       cs3: "Middle East Technical University، ترکیه", cs4: "UN House، بلژیک",
       aw1: "۲٪ برتر از میان ۱۵۰٬۰۰۰ شرکت‌کننده", aw1_sub: "کنکور سراسری (ریاضی و فیزیک)، ایران",
       aw2: "مدال طلا، مسابقات قهرمانی دانشگاه‌های آلمان در تنیس روی میز", aw2_sub: "به نمایندگی از FAU",
-      ct_text: "برای موقعیت‌های دکتری و پژوهشی و همچنین نقش‌هایی در پژوهش کاربر، نوآوری محصول و توسعه کسب‌وکار در فناوری پزشکی آمادگی دارم.",
-      lbl_email: "ایمیل", lbl_phone: "تلفن", act_email: "نوشتن ایمیل", act_linkedin: "باز کردن پروفایل", act_phone: "تماس",
+      lbl_email_acad: "ایمیل (دانشگاهی)", lbl_email_pers: "ایمیل (شخصی)", lbl_email: "ایمیل", lbl_phone: "تلفن", act_email: "نوشتن ایمیل", act_linkedin: "باز کردن پروفایل", act_phone: "تماس",
       copy: "کپی", copied: "کپی شد", copyfail: "انتخاب و کپی",
       copy_line: "© 2026 سعید همایون‌فر · نورنبرگ، آلمان",
       meta_desc: "سعید همایون‌فر – پژوهشگر و مهندس در حوزه تلاقی پژوهش کاربر، تحلیل داده، کارآفرینی و نوآوری."
@@ -1013,7 +1012,7 @@
     for (var n = 0; n < nodes.length; n++) { var k0 = nodes[n].getAttribute("data-i18n"); if (!(k0 in EN)) EN[k0] = nodes[n].textContent; }
     EN.photo_alt = "Portrait of Saeid Homayounfar";
     var ENX = {"res_label": "Result", "r1_s": "Users who tried the interactive demo before registering stayed active longer at every checkpoint than users who registered directly: 26.6% vs 18.8% after 7 days and 10.9% vs 4.1% after 3 months. Direct registrants dropped sharply between month 1 and month 2 (24.8% to 7.9%), while the demo group declined gradually.", "r2_s": "Desktop users (81.6% of the user base) and tablet users (15.6%) are both more active again after one month (desktop 28.5% to 33.9%, tablet 19.1% to 23.3%), which fits the pause for data collection and transcription before coding starts. Mobile users (2.8%) show 0% retention at every point, so mobile visits are brief explorations.", "r3_s": "Users who created no project were retained better than users who created exactly one (20.6% vs 17.4% after 1 month), which looked surprising. The likely explanation is invited collaborators who join existing projects, while single-project users often just test the tool. Retention rises clearly with more projects and reaches 80% after 1 month for users with six or more.", "r4_s": "Counting the projects users accessed, not only those they created, removes the oddity: users without any project almost never stay (4.1% after 1 month, 0.4% after 3 months). One project raises 1-month retention to 23.2%, two projects to 52.9%, and six or more to 86.8%.", "r5_s": "Visits referred by AI chatbots mostly land on informational and method pages, not on the landing page: ChatGPT sends the most (about 6,300 views, 86% to informational pages), Perplexity about 2,900 (99.8%), Gemini about 530 and Claude about 160. These visitors look for definitions and methods, not software.", "r6_s": "Without students from university courses, solo users (63% of users) have the lowest retention (18.8% after 1 month, 1.5% after 3 months). Inviters who bring colleagues into a project are the most committed (57.5%, 22.3% and 15.5% after 1, 2 and 3 months), and invitees fall in between (34.8% after 1 month, 5.7% after 3 months).", "r7_s": "With students who use the tool in a university course, course participants and invitees (about 33% of users) show very high retention for two months (about 70% after 1 month, about 57% after 2 months), then drop to about 12% at three months, matching the end of a semester. Inviters stay steady at about 20% after 3 months.", "r8_s": "Comparing cost per conversion with retention for anonymized Google Ads keywords shows that the most expensive keywords (about 15 to 18 euros) brought users with 0% retention, while Keyword 15 (exact match, about 2.7 euros) kept over 30% of users through month 3. Some keywords attracted users with one-off tasks (100% after 1 month, 0% after 2).", "res_close": "Close", "res_prev": "Previous", "res_next": "Next", "res_fig": "Thesis, Figure", "res_note": "Chart labels are in English."}; for (var kx in ENX) EN[kx] = ENX[kx];
-    EN.lbl_email = "Email"; EN.lbl_phone = "Phone"; EN.lbl_lang = "Language";
+    EN.lbl_email = "Email"; EN.lbl_email_acad = "Email (academic)"; EN.lbl_email_pers = "Email (personal)"; EN.lbl_phone = "Phone"; EN.lbl_lang = "Language";
     EN.act_email = "Write email"; EN.act_linkedin = "Open profile"; EN.act_phone = "Call";
     EN.copy = "Copy"; EN.copied = "Copied"; EN.copyfail = "Select and copy";
     EN.meta_desc = document.querySelector('meta[name="description"]').getAttribute("content");
